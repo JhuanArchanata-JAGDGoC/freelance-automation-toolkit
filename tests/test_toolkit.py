@@ -70,5 +70,35 @@ class ToolkitTests(unittest.TestCase):
             )
 
 
+
+    def test_bundle_report_creates_manifest_and_sha256(self) -> None:
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            sample = tmp_path / "events.log"
+            sample.write_text("2026-12-26 src=10.0.0.5\n", encoding="utf-8")
+            out_dir = tmp_path / "out"
+
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(ROOT / "src" / "bundle_report.py"),
+                    "--label",
+                    "ci-check",
+                    "--out-dir",
+                    str(out_dir),
+                    str(sample),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            manifest = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["artifact_count"], 1)
+            self.assertEqual(len(manifest["artifacts"][0]["sha256"]), 64)
+            self.assertTrue((out_dir / "HANDOVER.md").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

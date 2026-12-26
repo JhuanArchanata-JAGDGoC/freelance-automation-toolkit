@@ -1,0 +1,46 @@
+{
+  "bundle_label": "incident-triage",
+  "generated_at_utc": "2026-12-26T01:02:22.262306+00:00",
+  "artifact_count": 3,
+  "artifacts": [
+    {
+      "file": "examples/sample_clean.csv",
+      "bytes": 64,
+      "sha256": "c512cfd9e296c073edc657ff7efb852149485bee67dc49a36169b39a8b758720",
+      "type": "csv",
+      "rows_total": 4,
+      "rows_non_empty": 4,
+      "unique_data_rows": 3
+    },
+    {
+      "file": "examples/sample_clean.log",
+      "bytes": 174,
+      "sha256": "fcd3354ba8b3a4a62920a1f7b39314f0609ea9f809e39dd93e568d440dfb124c",
+      "type": "log_or_text",
+      "lines_total": 3,
+      "unique_non_empty_lines": 3,
+      "unique_ipv4_count": 4,
+      "sample_ipv4": [
+        "10.0.0.45",
+        "172.16.0.22",
+        "192.168.1.1",
+        "192.168.1.10"
+      ]
+    },
+    {
+      "file": "examples/sample_clean_ips.txt",
+      "bytes": 51,
+      "sha256": "01fc0b19d207128beb0b0d5012b937d79c5daeec942b7dd00f85fc0ec7faceb3",
+      "type": "log_or_text",
+      "lines_total": 4,
+      "unique_non_empty_lines": 4,
+      "unique_ipv4_count": 4,
+      "sample_ipv4": [
+        "10.0.0.45",
+        "172.16.0.22",
+        "192.168.1.1",
+        "192.168.1.10"
+      ]
+    }
+  ]
+}
